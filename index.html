@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Socio-Anthropological Foundations: HOTS Examination</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+   <style>
+       body {
+           font-family: 'Inter', sans-serif;
+           background-color: #f0f4f8;
+           background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+           background-size: 24px 24px;
+       }
+       h1, h2, h3, .serif {
+           font-family: 'Playfair Display', serif;
+       }
+       .question-card {
+           transition: all 0.3s ease;
+           border-left: 4px solid transparent;
+       }
+       .question-card:hover {
+           transform: translateX(4px);
+           border-left-color: #4f46e5;
+           background-color: #ffffff;
+           box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+       }
+       .option-label {
+           transition: all 0.2s;
+           cursor: pointer;
+       }
+       .option-label:hover {
+           background-color: #eef2ff;
+       }
+       input[type="radio"]:checked + div {
+           background-color: #e0e7ff;
+           border-color: #4f46e5;
+           color: #312e81;
+       }
+       input[type="text"] {
+           transition: border-color 0.3s;
+       }
+       input[type="text"]:focus {
+           outline: none;
+           border-color: #4f46e5;
+           box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+       }
+       .progress-bar {
+           transition: width 0.5s ease-in-out;
+       }
+       /* Custom Scrollbar */
+       ::-webkit-scrollbar {
+           width: 8px;
+       }
+       ::-webkit-scrollbar-track {
+           background: #f1f1f1;
+       }
+       ::-webkit-scrollbar-thumb {
+           background: #cbd5e1;
+           border-radius: 4px;
+       }
+       ::-webkit-scrollbar-thumb:hover {
+           background: #94a3b8;
+       }
+       .fade-in {
+           animation: fadeIn 0.5s ease-in;
+       }
+       @keyframes fadeIn {
+           from { opacity: 0; transform: translateY(10px); }
+           to { opacity: 1; transform: translateY(0); }
+       }
+   </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+   <!-- Header / Progress -->
+   <header class="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-slate-200 z-50 shadow-sm">
+       <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+           <div class="flex items-center gap-3">
+               <div class="bg-indigo-600 text-white p-2 rounded-lg">
+                   <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                   </svg>
+               </div>
+               <div>
+                   <h1 class="text-xl font-bold text-slate-900 leading-none">Socio-Anthropological Exam</h1>
+                   <p class="text-xs text-slate-500 mt-1">HOTS Application & Real-World Context</p>
+               </div>
+           </div>
+           <div class="flex items-center gap-4">
+               <div class="text-right hidden sm:block">
+                   <div class="text-sm font-semibold text-slate-700">Progress</div>
+                   <div class="text-xs text-slate-500"><span id="answered-count">0</span>/60 Answered</div>
+               </div>
+               <div class="w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
+                   <div id="progress-bar" class="progress-bar h-full bg-indigo-600 w-0"></div>
+               </div>
+               <button onclick="submitExam()" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors shadow-lg shadow-indigo-500/20">
+                   Submit
+               </button>
+           </div>
+       </div>
+   </header>
+
+   <!-- Main Content -->
+   <main class="flex-grow pt-24 pb-20 px-4">
+       <div class="max-w-4xl mx-auto space-y-8">
+           
+           <!-- Intro -->
+           <div class="bg-indigo-900 text-white rounded-2xl p-8 shadow-xl relative overflow-hidden">
+               <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white opacity-10 rounded-full blur-2xl"></div>
+               <div class="relative z-10">
+                   <h2 class="text-3xl font-bold mb-2">Comprehensive Assessment</h2>
+                   <p class="text-indigo-200 max-w-2xl">
+                       This examination tests your Higher Order Thinking Skills (HOTS) through real-world scenarios. 
+                       It covers Sociology, Anthropology, Culture, Socialization, and Filipino Values.
+                   </p>
+                   <div class="mt-6 flex gap-4 text-sm font-medium text-indigo-200">
+                       <span class="flex items-center gap-1"><span class="w-2 h-2 bg-green-400 rounded-full"></span> 30 Multiple Choice</span>
+                       <span class="flex items-center gap-1"><span class="w-2 h-2 bg-yellow-400 rounded-full"></span> 30 Identification</span>
+                   </div>
+               </div>
+           </div>
+
+           <!-- Student Info -->
+           <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-4">
+               <div>
+                   <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Student Name</label>
+                   <input type="text" class="w-full border-b-2 border-slate-200 bg-transparent py-1 focus:border-indigo-600 outline-none" placeholder="Enter full name">
+               </div>
+               <div>
+                   <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Section</label>
+                   <input type="text" class="w-full border-b-2 border-slate-200 bg-transparent py-1 focus:border-indigo-600 outline-none" placeholder="e.g. BSED-4A">
+               </div>
+               <div>
+                   <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Date</label>
+                   <input type="date" class="w-full border-b-2 border-slate-200 bg-transparent py-1 focus:border-indigo-600 outline-none">
+               </div>
+           </div>
+
+           <!-- Exam Form -->
+           <form id="examForm" class="space-y-10" onsubmit="return false;">
+               
+               <!-- PART I: MULTIPLE CHOICE -->
+               <section>
+                   <div class="flex items-center gap-3 mb-6">
+                       <div class="h-8 w-1 bg-indigo-600 rounded-full"></div>
+                       <h3 class="text-2xl font-bold text-slate-800">Part I: Multiple Choice</h3>
+                       <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">Select the best answer</span>
+                   </div>
+
+                   <div class="space-y-6" id="mcq-container">
+                       <!-- MCQ Items will be injected here via JS -->
+                   </div>
+               </section>
+
+               <hr class="border-slate-300">
+
+               <!-- PART II: IDENTIFICATION -->
+               <section>
+                   <div class="flex items-center gap-3 mb-6">
+                       <div class="h-8 w-1 bg-emerald-600 rounded-full"></div>
+                       <h3 class="text-2xl font-bold text-slate-800">Part II: Identification</h3>
+                       <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-1 rounded">Type the correct term</span>
+                   </div>
+
+                   <div class="grid grid-cols-1 gap-6" id="identification-container">
+                       <!-- ID Items will be injected here via JS -->
+                   </div>
+               </section>
+
+           </form>
+       </div>
+   </main>
+
+   <!-- Results Modal -->
+   <div id="resultModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+       <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300" id="modalContent">
+           <div class="p-8 text-center border-b border-slate-100 bg-slate-50 rounded-t-2xl">
+               <div class="inline-flex items-center justify-center w-20 h-20 bg-indigo-100 rounded-full mb-4 text-indigo-600">
+                   <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                   </svg>
+               </div>
+               <h2 class="text-3xl font-bold text-slate-900 mb-2">Examination Completed</h2>
+               <p class="text-slate-500">Here is a summary of your performance.</p>
+           </div>
+           
+           <div class="p-8 space-y-6">
+               <div class="grid grid-cols-2 gap-4 text-center">
+                   <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                       <div class="text-sm text-slate-500 uppercase tracking-wide font-semibold">Score</div>
+                       <div class="text-4xl font-bold text-indigo-600 mt-1" id="finalScore">0/60</div>
+                   </div>
+                   <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                       <div class="text-sm text-slate-500 uppercase tracking-wide font-semibold">Percentage</div>
+                       <div class="text-4xl font-bold text-emerald-600 mt-1" id="finalPercent">0%</div>
+                   </div>
+               </div>
+
+               <div>
+                   <h4 class="font-bold text-slate-800 mb-3">Answer Key Review:</h4>
+                   <div class="space-y-2 text-sm max-h-60 overflow-y-auto pr-2" id="answerReview">
+                       <!-- Review items injected here -->
+                   </div>
+               </div>
+
+               <div class="pt-4">
+                   <button onclick="closeModal()" class="w-full bg-slate-900 text-white py-3 rounded-xl font-semibold hover:bg-slate-800 transition-colors">
+                       Close Review
+                   </button>
+               </div>
+           </div>
+       </div>
+   </div>
+
+   <script>
+       // --- DATA: EXAM QUESTIONS ---
+       // 30 Multiple Choice (HOTS/Scenario based)
+       const mcqData = [
+           {
+               id: 1,
+               question: "Maria, a new student from a rural area, feels isolated because she cannot relate to her classmates' discussions about expensive gadgets and foreign travel. This feeling of disorientation is best described as:",
+               options: ["Social Stratification", "Culture Shock", "Ethnocentrism", "Acculturation"],
+               answer: "Culture Shock",
+               explanation: "Culture shock is the feeling of confusion and disorientation when encountering an unfamiliar way of life."
+           },
+           {
+               id: 2,
+               question: "A government official prioritizes hiring his relatives for positions in his department, believing that family loyalty ensures trustworthiness. This practice reflects which Filipino cultural value?",
+               options: ["Pakikisama", "Utang na Loob", "Emotional Closeness & Family Security", "Personalism"],
+               answer: "Emotional Closeness & Family Security",
+               explanation: "This value emphasizes mutual dependence among relatives and granting favors to family members."
+           },
+           {
+               id: 3,
+               question: "During a community cleanup drive, the group decides to wait for the 'barangay captain' to arrive before starting, even though they are ready. This highlights the cultural value of:",
+               options: ["Authority", "Hiya", "Ningas Cogon", "Fatalism"],
+               answer: "Authority",
+               explanation: "Filipino culture places high emphasis on the power and importance of authority figures."
+           },
+           {
+               id: 4,
+               question: "John, born into a wealthy political dynasty, automatically gains respect and access to elite social circles without having worked for it. This is an example of:",
+               options: ["Achieved Status", "Ascribed Status", "Role Conflict", "Social Mobility"],
+               answer: "Ascribed Status",
+               explanation: "Ascribed status is acquired at birth (e.g., family name, race, sex) rather than through achievement."
+           },
+           {
+               id: 5,
+               question: "A teacher observes that students from the same neighborhood tend to sit together and exclude outsiders during group activities. This behavior illustrates the concept of:",
+               options: ["In-group vs. Out-group", "Primary Group", "Reference Group", "Peer Group"],
+               answer: "In-group vs. Out-group",
+               explanation: "The students form an 'in-group' (sense of belonging) and view others as an 'out-group' (strangers/dislike)."
+           },
+           {
+               id: 6,
+               question: "A student who was failing math studies hard, gets a tutor, and eventually becomes the class valedictorian. This change in social standing is known as:",
+               options: ["Ascribed Status", "Social Deviance", "Achieved Status", "Social Control"],
+               answer: "Achieved Status",
+               explanation: "Achieved status is realized through hard work, talent, or skill (e.g., from rags to riches)."
+           },
+           {
+               id: 7,
+               question: "In a remote tribe, elders teach children how to hunt and gather food through storytelling and observation. This process of learning one's own culture is called:",
+               options: ["Acculturation", "Enculturation", "Diffusion", "Assimilation"],
+               answer: "Enculturation",
+               explanation: "Enculturation is the process of learning the culture of one's own group."
+           },
+           {
+               id: 8,
+               question: "A Filipino nurse working in the UK adopts the British accent and starts eating fish and chips regularly to fit in. This is an example of:",
+               options: ["Enculturation", "Acculturation", "Culture Lag", "Folkway"],
+               answer: "Acculturation",
+               explanation: "Acculturation is the process of learning the culture of other people (e.g., through interaction, schooling)."
+           },
+           {
+               id: 9,
+               question: "A group of teenagers who hang out at the mall every weekend, sharing fashion tips and gossip, without any formal leader, best represents a:",
+               options: ["Secondary Group", "Gang", "Clique", "Play-group"],
+               answer: "Clique",
+               explanation: "A clique is composed of persons with the same interests or line of thinking, often informal."
+           },
+           {
+               id: 10,
+               question: "A person believes that their own culture's practice of arranged marriage is superior to Western dating practices. This attitude is defined as:",
+               options: ["Cultural Relativism", "Ethnocentrism", "Xenocentrism", "Culture Shock"],
+               answer: "Ethnocentrism",
+               explanation: "Ethnocentrism is the belief that one's own group is superior to others."
+           },
+           {
+               id: 11,
+               question: "A community strictly enforces the rule that children must respect elders by using 'po' and 'opo'. This customary way of behaving is a:",
+               options: ["More", "Folkway", "Law", "Taboo"],
+               answer: "Folkway",
+               explanation: "Folkways are customary ways of behaving that have become habitual (e.g., caring for elders, saying 'po')."
+           },
+           {
+               id: 12,
+               question: "A society punishes theft with imprisonment because it violates the welfare and moral standards of the community. This is an example of:",
+               options: ["Folkway", "More", "Value", "Norm"],
+               answer: "More",
+               explanation: "Mores are folkways that become compulsive for the welfare of society and acquire moral significance."
+           },
+           {
+               id: 13,
+               question: "A student starts a project with great enthusiasm but loses interest after a week and abandons it. This is commonly known as:",
+               options: ["Mañana Habit", "Ningas Cogon", "Indolence", "Bahala Na"],
+               answer: "Ningas Cogon",
+               explanation: "Ningas Cogon refers to great enthusiasm at the beginning of a task that fades gradually over time."
+           },
+           {
+               id: 14,
+               question: "A person delays paying bills until the last minute, saying 'I'll do it tomorrow.' This reflects the:",
+               options: ["Ningas Cogon", "Mañana Habit", "Fiesta Syndrome", "Hiya"],
+               answer: "Mañana Habit",
+               explanation: "Mañana Habit refers to procrastination or putting off what can be done today until tomorrow."
+           },
+           {
+               id: 15,
+               question: "A family spends their life savings on a lavish debut party to maintain their social standing, even if it puts them in debt. This is an example of:",
+               options: ["Hospitality", "Fiesta Syndrome", "Social Acceptance", "Utang na Loob"],
+               answer: "Fiesta Syndrome",
+               explanation: "Fiesta Syndrome refers to lavish spending during fiestas and occasions to impress others."
+           },
+           {
+               id: 16,
+               question: "A person feels intense shame (hiya) after being scolded in public, prompting them to avoid that place forever. Hiya is closely related to:",
+               options: ["Amor Propio", "Pakikisama", "Bahala Na", "Lakas ng Loob"],
+               answer: "Amor Propio",
+               explanation: "Hiya (shame) and Amor Propio (self-esteem) are interconnected; losing face causes shame."
+           },
+           {
+               id: 17,
+               question: "A worker stays late at the office every day not because he is busy, but because his boss is still there. He is practicing:",
+               options: ["Pakikisama", "Utang na Loob", "Sipsip", "Pakikibaka"],
+               answer: "Pakikisama",
+               explanation: "Pakikisama is yielding to the decision of the majority or conforming to the group/authority to maintain harmony."
+           },
+           {
+               id: 18,
+               question: "A student feels obligated to help a classmate who once lent him money, even if it is inconvenient. This sense of gratitude is:",
+               options: ["Hiya", "Pakikisama", "Utang na Loob", "Bayanihan"],
+               answer: "Utang na Loob",
+               explanation: "Utang na Loob means a sense of gratitude or indebtedness that must be repaid."
+           },
+           {
+               id: 19,
+               question: "A community believes that spirits live in the trees and must be appeased before cutting them down. This belief in supernatural spirits is:",
+               options: ["Fatalism", "Animism", "Non-rationalism", "Mysticism"],
+               answer: "Animism",
+               explanation: "Animism is the belief in supernatural spirits who interfere with man's daily affairs."
+           },
+           {
+               id: 20,
+               question: "A man refuses to apply for a job because his horoscope said it was a 'bad day' for new ventures. This reliance on luck is:",
+               options: ["Animism", "Fatalism", "Superstition", "Both B and C"],
+               answer: "Fatalism",
+               explanation: "Fatalism is the belief in luck, fortune telling, 'bahala na', 'swerte' or 'malas'."
+           },
+           {
+               id: 21,
+               question: "A school acts as an extension of the home, teaching children not just academics but also social norms and values. The school's main function here is:",
+               options: ["Social Control", "Socialization", "Social Stratification", "Acculturation"],
+               answer: "Socialization",
+               explanation: "Socialization is the process by which the individual acquires the social and cultural heritage of his society."
+           },
+           {
+               id: 22,
+               question: "A teacher is expected to dress professionally, arrive on time, and grade papers fairly. These expectations define the teacher's:",
+               options: ["Status", "Role", "Position", "Class"],
+               answer: "Role",
+               explanation: "Role is the part that the individual is expected to play in his social group associated with a particular status."
+           },
+           {
+               id: 23,
+               question: "A person born into poverty becomes a successful entrepreneur through innovation and hard work. This demonstrates:",
+               options: ["Closed Social Stratification", "Social Mobility", "Ascribed Status", "Caste System"],
+               answer: "Social Mobility",
+               explanation: "Social mobility refers to the movement of individuals or groups between different social positions."
+           },
+           {
+               id: 24,
+               question: "A society is divided into Upper, Middle, and Lower classes based on wealth and education. This system of ranking is called:",
+               options: ["Social Order", "Social Control", "Social Stratification", "Social Deviance"],
+               answer: "Social Stratification",
+               explanation: "Social Stratification refers to the classification of group members according to criteria like wealth or prestige."
+           },
+           {
+               id: 25,
+               question: "A punk rock group develops their own style of clothing, language, and music that differs from mainstream society. This is a:",
+               options: ["Counter-culture", "Sub-culture", "Ethnocentrism", "Cultural Lag"],
+               answer: "Sub-culture",
+               explanation: "A sub-culture refers to the attitude of a certain group to deviate from the habitual practices of the majority."
+           },
+           {
+               id: 26,
+               question: "A student is influenced by the lifestyle of celebrities they see on Instagram, even though they have never met them. The celebrities serve as a:",
+               options: ["Primary Group", "Reference Group", "In-group", "Secondary Group"],
+               answer: "Reference Group",
+               explanation: "A reference group is one to which the individual refers and with whom he identifies himself, often unconsciously."
+           },
+           {
+               id: 27,
+               question: "A large corporation where employees interact formally, have specific contracts, and do not know each other personally is a:",
+               options: ["Primary Group", "Secondary Group", "Peer Group", "In-group"],
+               answer: "Secondary Group",
+               explanation: "Secondary groups are characterized by impersonal, formal, contractual, and business-like relationships."
+           },
+           {
+               id: 28,
+               question: "A family dinner where members share intimate feelings and support each other unconditionally represents a:",
+               options: ["Secondary Group", "Primary Group", "Reference Group", "Voluntary Association"],
+               answer: "Primary Group",
+               explanation: "Primary groups are characterized by intimate, face-to-face, informal, and personal relationships (e.g., family)."
+           },
+           {
+               id: 29,
+               question: "The use of 'text speak' (e.g., 'LOL', 'BRB') becoming part of everyday language is an example of culture being:",
+               options: ["Universal", "Learned", "Symbolic", "Continuous"],
+               answer: "Symbolic",
+               explanation: "Culture is symbolic; language is a system of symbols used to communicate meaning."
+           },
+           {
+               id: 30,
+               question: "A community adapts its farming techniques after a flood destroys their old methods. This shows that culture is:",
+               options: ["Static", "Adaptive", "Biological", "Random"],
+               answer: "Adaptive",
+               explanation: "Culture is adaptive; it allows humans to adjust to their environment and changing circumstances."
+           }
+       ];
+
+       // 30 Identification (Terms from the PDF)
+       const idData = [
+           { id: 31, question: "The study of patterns of human behavior and society.", answer: "Sociology", explanation: "Defined as the science of man and society." },
+           { id: 32, question: "The study of ancient civilizations and past societies.", answer: "Anthropology", explanation: "Anthropology studies the past and ancient civilizations." },
+           { id: 33, question: "An organized group of population living together with a shared culture.", answer: "Society", explanation: "Defined by Kessing as an organized group of the population." },
+           { id: 34, question: "A unit of interacting personalities with interdependent roles.", answer: "Group", explanation: "Defined by Cole." },
+           { id: 35, question: "The process of internalizing the norms and standards of a group.", answer: "Socialization", explanation: "The main function of society." },
+           { id: 36, question: "The sum total of what man has learned in living together.", answer: "Culture", explanation: "Definition by Bustos." },
+           { id: 37, question: "The position a person occupies in a society (e.g., student, teacher).", answer: "Status", explanation: "Determined by age, birth, sex, marriage, or occupation." },
+           { id: 38, question: "The part an individual is expected to play in their social group.", answer: "Role", explanation: "The sum of culture patterns associated with a particular status." },
+           { id: 39, question: "Classification of group members according to criteria like wealth.", answer: "Social Stratification", explanation: "E.g., low, middle, and upper class." },
+           { id: 40, question: "Status acquired at birth, such as family name or royalty.", answer: "Ascribed Status", explanation: "e.g., The Ayalas, Zobels." },
+           { id: 41, question: "Status realized through hard work and talent.", answer: "Achieved Status", explanation: "e.g., Diosdado Macapagal, Nora Aunor." },
+           { id: 42, question: "The means by which people are led to fill their expected roles to achieve order.", answer: "Social Control", explanation: "Enforced even against their will." },
+           { id: 43, question: "The way an individual is expected to behave to preserve tranquility.", answer: "Social Order", explanation: "Expected behavior in a society." },
+           { id: 44, question: "Process of learning the culture of one's own group.", answer: "Enculturation", explanation: "Learning family values and traditions." },
+           { id: 45, question: "Process of learning the culture of other people.", answer: "Acculturation", explanation: "Learning through schooling, travel, or media." },
+           { id: 46, question: "Intangible culture including beliefs, morals, and laws.", answer: "Non-material Culture", explanation: "The abstract part of culture." },
+           { id: 47, question: "Tangible culture including technologies and tools.", answer: "Material Culture", explanation: "The physical artifacts of a culture." },
+           { id: 48, question: "Customary ways of behaving that become habitual.", answer: "Folkways", explanation: "e.g., Caring for elders, saying 'po'." },
+           { id: 49, question: "Folkways that become compulsive for the welfare of society and have moral significance.", answer: "Mores", explanation: "Violation results in ostracism." },
+           { id: 50, question: "The feeling of depression or homesickness in a foreign environment.", answer: "Culture Shock", explanation: "Caused by unfamiliar language or conduct." },
+           { id: 51, question: "The belief that one's own group is superior to others.", answer: "Ethnocentrism", explanation: "Associated with the In-group." },
+           { id: 52, question: "A group characterized by intimate, face-to-face relationships like a family.", answer: "Primary Group", explanation: "Characterized by the 'we feeling'." },
+           { id: 53, question: "A group characterized by impersonal, formal relationships like a school or office.", answer: "Secondary Group", explanation: "Large in size and short duration." },
+           { id: 54, question: "The tendency to perceive events and persons as sacred.", answer: "Non-rationalism", explanation: "Includes animism and fatalism." },
+           { id: 55, question: "The practice of using a third party to exact a favor.", answer: "Go-between", explanation: "Includes hiya and amor propio." },
+           { id: 56, question: "Stating an unpleasant truth as pleasantly as possible.", answer: "Euphemism", explanation: "A form of social acceptance." },
+           { id: 57, question: "The belief in luck, fortune telling, and 'bahala na'.", answer: "Fatalism", explanation: "Part of non-rationalism." },
+           { id: 58, question: "Laziness or the lack of action.", answer: "Indolence", explanation: "A Filipino cultural value often debated." },
+           { id: 59, question: "Cordially entertaining guests even at the expense of one's own welfare.", answer: "Hospitality", explanation: "A well-known Filipino trait." },
+           { id: 60, question: "The stage of socialization characterized by the preoccupation with food and survival.", answer: "Vegetative Level", explanation: "The first level of socialization." }
+       ];
+
+       // --- RENDER FUNCTIONS ---
+
+       function renderMCQ() {
+           const container = document.getElementById('mcq-container');
+           let html = '';
+           mcqData.forEach((q, index) => {
+               html += `
+                   <div class="question-card bg-white p-6 rounded-xl shadow-sm border border-slate-200" id="q-${q.id}">
+                       <div class="flex gap-4">
+                           <span class="flex-shrink-0 w-8 h-8 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center font-bold text-sm">${index + 1}</span>
+                           <div class="flex-grow">
+                               <p class="text-slate-800 font-medium mb-4 leading-relaxed">${q.question}</p>
+                               <div class="space-y-2">
+                                   ${q.options.map(opt => `
+                                       <label class="option-label flex items-center p-3 rounded-lg border border-slate-200 hover:border-indigo-300">
+                                           <input type="radio" name="q${q.id}" value="${opt}" class="w-4 h-4 text-indigo-600 border-slate-300 focus:ring-indigo-500" onchange="updateProgress()">
+                                           <div class="ml-3 text-slate-700 text-sm">${opt}</div>
+                                       </label>
+                                   `).join('')}
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+               `;
+           });
+           container.innerHTML = html;
+       }
+
+       function renderIdentification() {
+           const container = document.getElementById('identification-container');
+           let html = '';
+           idData.forEach((q, index) => {
+               html += `
+                   <div class="question-card bg-white p-6 rounded-xl shadow-sm border border-slate-200" id="q-${q.id}">
+                       <div class="flex gap-4 items-start">
+                           <span class="flex-shrink-0 w-8 h-8 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center font-bold text-sm">${index + 31}</span>
+                           <div class="flex-grow">
+                               <p class="text-slate-800 font-medium mb-3">${q.question}</p>
+                               <input type="text" name="q${q.id}" class="w-full border border-slate-300 rounded-lg px-4 py-2 text-slate-700 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" placeholder="Type your answer here..." oninput="updateProgress()">
+                           </div>
+                       </div>
+                   </div>
+               `;
+           });
+           container.innerHTML = html;
+       }
+
+       // --- LOGIC ---
+
+       function updateProgress() {
+           let answered = 0;
+           // Check MCQ
+           mcqData.forEach(q => {
+               const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+               if (selected) answered++;
+           });
+           // Check ID
+           idData.forEach(q => {
+               const input = document.querySelector(`input[name="q${q.id}"]`);
+               if (input && input.value.trim() !== '') answered++;
+           });
+
+           const total = 60;
+           const percent = (answered / total) * 100;
+           
+           document.getElementById('answered-count').innerText = answered;
+           document.getElementById('progress-bar').style.width = `${percent}%`;
+       }
+
+       function submitExam() {
+           let score = 0;
+           let reviewHTML = '';
+
+           // Grade MCQ
+           mcqData.forEach(q => {
+               const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+               const userAnswer = selected ? selected.value : "No Answer";
+               const isCorrect = userAnswer === q.answer;
+               if (isCorrect) score++;
+
+               reviewHTML += `
+                   <div class="p-3 rounded border ${isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}">
+                       <div class="flex justify-between">
+                           <span class="font-bold ${isCorrect ? 'text-green-700' : 'text-red-700'}">Question ${q.id}</span>
+                           ${isCorrect ? '<span class="text-green-600 text-xs font-bold">CORRECT</span>' : '<span class="text-red-600 text-xs font-bold">INCORRECT</span>'}
+                       </div>
+                       <div class="text-slate-600 mt-1">Your Answer: <span class="font-medium">${userAnswer}</span></div>
+                       ${!isCorrect ? `<div class="text-slate-800 mt-1 font-medium">Correct Answer: ${q.answer}</div>` : ''}
+                       <div class="text-xs text-slate-500 mt-1 italic">${q.explanation}</div>
+                   </div>
+               `;
+           });
+
+           // Grade ID
+           idData.forEach(q => {
+               const input = document.querySelector(`input[name="q${q.id}"]`);
+               const userAnswer = input ? input.value.trim() : "";
+               // Simple case-insensitive check
+               const isCorrect = userAnswer.toLowerCase() === q.answer.toLowerCase();
+               if (isCorrect) score++;
+
+               reviewHTML += `
+                   <div class="p-3 rounded border ${isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}">
+                       <div class="flex justify-between">
+                           <span class="font-bold ${isCorrect ? 'text-green-700' : 'text-red-700'}">Question ${q.id}</span>
+                           ${isCorrect ? '<span class="text-green-600 text-xs font-bold">CORRECT</span>' : '<span class="text-red-600 text-xs font-bold">INCORRECT</span>'}
+                       </div>
+                       <div class="text-slate-600 mt-1">Your Answer: <span class="font-medium">${userAnswer || "No Answer"}</span></div>
+                       ${!isCorrect ? `<div class="text-slate-800 mt-1 font-medium">Correct Answer: ${q.answer}</div>` : ''}
+                       <div class="text-xs text-slate-500 mt-1 italic">${q.explanation}</div>
+                   </div>
+               `;
+           });
+
+           // Show Results
+           const percentage = Math.round((score / 60) * 100);
+           document.getElementById('finalScore').innerText = `${score}/60`;
+           document.getElementById('finalPercent').innerText = `${percentage}%`;
+           document.getElementById('answerReview').innerHTML = reviewHTML;
+
+           const modal = document.getElementById('resultModal');
+           modal.classList.remove('hidden');
+           // Small delay for animation
+           setTimeout(() => {
+               modal.classList.remove('opacity-0');
+               document.getElementById('modalContent').classList.remove('scale-95');
+               document.getElementById('modalContent').classList.add('scale-100');
+           }, 10);
+           
+           // Scroll to top
+           window.scrollTo({ top: 0, behavior: 'smooth' });
+       }
+
+       function closeModal() {
+           const modal = document.getElementById('resultModal');
+           modal.classList.add('opacity-0');
+           document.getElementById('modalContent').classList.remove('scale-100');
+           document.getElementById('modalContent').classList.add('scale-95');
+           setTimeout(() => {
+               modal.classList.add('hidden');
+           }, 300);
+       }
+
+       // Initialize
+       document.addEventListener('DOMContentLoaded', () => {
+           renderMCQ();
+           renderIdentification();
+       });
+
+   </script>
+</body>
+</html>
